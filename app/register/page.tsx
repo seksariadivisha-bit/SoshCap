@@ -53,7 +53,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <Link href="/" className="text-2xl font-bold text-indigo-600 tracking-tight">
-            Happenstance
+            SoshCap
           </Link>
           <p className="text-slate-500 mt-2 text-sm">Create your account</p>
         </div>

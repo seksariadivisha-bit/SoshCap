@@ -35,7 +35,7 @@ function Sidebar() {
   return (
     <aside className="w-60 bg-white border-r border-slate-200 flex flex-col shrink-0 h-screen sticky top-0">
       <div className="px-5 py-5 border-b border-slate-100">
-        <span className="text-lg font-bold text-indigo-600 tracking-tight">Happenstance</span>
+        <span className="text-lg font-bold text-indigo-600 tracking-tight">SoshCap</span>
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">

@@ -6,7 +6,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-white">
       {/* Nav */}
       <nav className="border-b border-slate-100 px-6 py-4 flex items-center justify-between max-w-6xl mx-auto">
-        <span className="text-xl font-bold text-indigo-600 tracking-tight">Happenstance</span>
+        <span className="text-xl font-bold text-indigo-600 tracking-tight">SoshCap</span>
         <div className="flex items-center gap-3">
           <Link href="/login" className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2">
             Sign in
@@ -26,7 +26,7 @@ export default function LandingPage() {
           Your network knows more<br />than you think
         </h1>
         <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-10 text-balance">
-          Happenstance turns invisible social capital into real opportunities — job referrals, investor intros, supplier contacts, and more. Through people you actually trust.
+          SoshCap turns invisible social capital into real opportunities — job referrals, investor intros, supplier contacts, and more. Through people you actually trust.
         </p>
         <div className="flex items-center justify-center gap-4">
           <Link href="/register" className="bg-indigo-600 text-white font-semibold px-8 py-3 rounded-xl hover:bg-indigo-700 transition-colors text-base">
@@ -72,14 +72,14 @@ export default function LandingPage() {
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Not LinkedIn. Not BNI.</h2>
           <p className="text-slate-300 text-lg leading-relaxed">
-            LinkedIn lets you add anyone — and your feed becomes noise. BNI forces product pitches in a room. Happenstance is intentional: every connection is trusted, every offering is real, and every request goes through a warm path. The network is small on purpose.
+            LinkedIn lets you add anyone — and your feed becomes noise. BNI forces product pitches in a room. SoshCap is intentional: every connection is trusted, every offering is real, and every request goes through a warm path. The network is small on purpose.
           </p>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="text-center py-8 text-sm text-slate-400 border-t border-slate-100">
-        © 2026 Happenstance
+        © 2026 SoshCap
       </footer>
     </div>
   )
