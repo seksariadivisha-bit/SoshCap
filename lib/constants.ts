@@ -11,7 +11,7 @@ export const CATEGORIES: Record<string, { label: string; color: string; bg: stri
 }
 
 export const VISIBILITY_OPTIONS = [
-  { value: 'PUBLIC',      label: 'Public',      desc: 'Visible to all Happenstance users' },
+  { value: 'PUBLIC',      label: 'Public',      desc: 'Visible to all SoshCap users' },
   { value: 'CONNECTIONS', label: 'Connections', desc: 'Visible only to your 1st-degree connections' },
   { value: 'PRIVATE',     label: 'Private',     desc: 'Only visible via your profile or direct share' },
 ]

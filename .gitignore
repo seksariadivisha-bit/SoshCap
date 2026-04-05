@@ -6,3 +6,6 @@ prisma/dev.db
 prisma/dev.db-journal
 *.db
 *.db-journal
+.claude/
+tsconfig.tsbuildinfo
+start-dev.sh
