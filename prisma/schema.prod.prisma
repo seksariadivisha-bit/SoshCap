@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  headline     String?
+  bio          String?
+  avatarUrl    String?
+  location     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+
+  connectionsInitiated Connection[] @relation("ConnectionInitiator")
+  connectionsReceived  Connection[] @relation("ConnectionReceiver")
+
+  offerings Offering[]
+
+  requestsMade  Request[] @relation("RequestMaker")
+  requestsAbout Request[] @relation("RequestTarget")
+
+  introductionsBrokered IntroductionRequest[] @relation("IntroductionBroker")
+
+  notifications Notification[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Connection {
+  id          String   @id @default(cuid())
+  initiatorId String
+  receiverId  String
+  status      String   @default("PENDING")
+  message     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  initiator User @relation("ConnectionInitiator", fields: [initiatorId], references: [id])
+  receiver  User @relation("ConnectionReceiver", fields: [receiverId], references: [id])
+
+  @@unique([initiatorId, receiverId])
+}
+
+model Offering {
+  id          String   @id @default(cuid())
+  ownerId     String
+  title       String
+  description String
+  category    String
+  visibility  String   @default("CONNECTIONS")
+  isActive    Boolean  @default(true)
+  tags        String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner    User               @relation(fields: [ownerId], references: [id])
+  requests Request[]
+  brokered BrokeredOffering[]
+}
+
+model BrokeredOffering {
+  id         String   @id @default(cuid())
+  brokerId   String
+  offeringId String
+  note       String?
+  createdAt  DateTime @default(now())
+
+  offering Offering  @relation(fields: [offeringId], references: [id])
+  requests Request[]
+
+  @@unique([brokerId, offeringId])
+}
+
+model Request {
+  id                 String   @id @default(cuid())
+  offeringId         String
+  requesterId        String
+  targetUserId       String
+  message            String
+  status             String   @default("PENDING")
+  type               String
+  brokeredOfferingId String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  offering            Offering             @relation(fields: [offeringId], references: [id])
+  requester           User                 @relation("RequestMaker", fields: [requesterId], references: [id])
+  targetUser          User                 @relation("RequestTarget", fields: [targetUserId], references: [id])
+  brokeredOffering    BrokeredOffering?    @relation(fields: [brokeredOfferingId], references: [id])
+  introductionRequest IntroductionRequest?
+}
+
+model IntroductionRequest {
+  id         String   @id @default(cuid())
+  requestId  String   @unique
+  brokerId   String
+  brokerNote String?
+  status     String   @default("PENDING_BROKER")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  request Request @relation(fields: [requestId], references: [id])
+  broker  User    @relation("IntroductionBroker", fields: [brokerId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  linkUrl   String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
