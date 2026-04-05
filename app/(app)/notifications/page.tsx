@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { Bell } from 'lucide-react'
@@ -6,11 +6,9 @@ import { formatDistanceToNow } from '@/lib/dateUtils'
 import MarkAllReadButton from '@/components/MarkAllReadButton'
 
 export default async function NotificationsPage() {
-  const session = await auth()
-  if (!session?.user?.id) return null
-
+  const userId = await getDemoUserId()
   const notifications = await prisma.notification.findMany({
-    where: { userId: session.user.id },
+    where: { userId: userId },
     orderBy: { createdAt: 'desc' },
     take: 50,
   })

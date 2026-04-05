@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { CategoryBadge } from '@/components/CategoryBadge'
@@ -8,11 +8,7 @@ import { Inbox, Send, Users, ArrowRight } from 'lucide-react'
 import { formatDistanceToNow } from '@/lib/dateUtils'
 
 export default async function RequestsPage() {
-  const session = await auth()
-  if (!session?.user?.id) return null
-
-  const userId = session.user.id
-
+  const userId = await getDemoUserId()
   const [received, sent, brokerRequests] = await Promise.all([
     prisma.request.findMany({
       where: { targetUserId: userId },

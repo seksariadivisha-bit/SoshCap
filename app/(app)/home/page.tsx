@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import { getConnectionIds } from '@/lib/graph'
 import Link from 'next/link'
@@ -7,10 +7,8 @@ import { formatDistanceToNow } from '@/lib/dateUtils'
 import { Users, Gift, Inbox, ArrowRight, UserPlus, Zap } from 'lucide-react'
 
 export default async function HomePage() {
-  const session = await auth()
-  if (!session?.user?.id) return null
-
-  const userId = session.user.id
+  const userId = await getDemoUserId()
+  const currentUser = await import('@/lib/demo').then(m => m.getDemoUser())
   const connectionIds = await getConnectionIds(userId)
 
   // Recent offerings from connections
@@ -76,7 +74,7 @@ export default async function HomePage() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">Welcome back, {session.user.name?.split(' ')[0]}</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Welcome back, {currentUser?.name?.split(' ')[0]}</h1>
         <p className="text-slate-500 mt-1">Here's what's happening in your network</p>
       </div>
 

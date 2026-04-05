@@ -1,11 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { signOut, useSession } from 'next-auth/react'
-import { Home, Compass, Users, Gift, Inbox, Bell, LogOut, User } from 'lucide-react'
+import { usePathname, useRouter } from 'next/navigation'
+import { Home, Compass, Users, Gift, Inbox, Bell, User } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import SessionProvider from './SessionProvider'
+import DemoSwitcher from './DemoSwitcher'
 
 const navItems = [
   { href: '/home', label: 'Home', icon: Home },
@@ -15,9 +14,8 @@ const navItems = [
   { href: '/requests', label: 'Requests', icon: Inbox },
 ]
 
-function Sidebar() {
+function Sidebar({ currentUser }: { currentUser: { id: string; name: string; email: string } | null }) {
   const pathname = usePathname()
-  const { data: session } = useSession()
   const [unread, setUnread] = useState(0)
 
   useEffect(() => {
@@ -30,7 +28,7 @@ function Sidebar() {
     fetchUnread()
     const interval = setInterval(fetchUnread, 30000)
     return () => clearInterval(interval)
-  }, [])
+  }, [currentUser?.id])
 
   return (
     <aside className="w-60 bg-white border-r border-slate-200 flex flex-col shrink-0 h-screen sticky top-0">
@@ -73,38 +71,36 @@ function Sidebar() {
 
       <div className="px-3 py-4 border-t border-slate-100">
         <Link
-          href={`/profile/${session?.user?.id}`}
+          href={`/profile/${currentUser?.id}`}
           className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors"
         >
           <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center shrink-0">
             <User className="w-4 h-4 text-indigo-600" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-slate-900 truncate">{session?.user?.name}</p>
-            <p className="text-xs text-slate-400 truncate">{session?.user?.email}</p>
+            <p className="text-sm font-medium text-slate-900 truncate">{currentUser?.name}</p>
+            <p className="text-xs text-slate-400 truncate">{currentUser?.email}</p>
           </div>
         </Link>
-        <button
-          onClick={() => signOut({ callbackUrl: '/' })}
-          className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors w-full mt-1"
-        >
-          <LogOut className="w-4 h-4" />
-          Sign out
-        </button>
       </div>
     </aside>
   )
 }
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({
+  children,
+  currentUser,
+}: {
+  children: React.ReactNode
+  currentUser: { id: string; name: string; email: string } | null
+}) {
   return (
-    <SessionProvider>
-      <div className="flex min-h-screen">
-        <Sidebar />
-        <main className="flex-1 overflow-auto">
-          {children}
-        </main>
-      </div>
-    </SessionProvider>
+    <div className="flex min-h-screen">
+      <Sidebar currentUser={currentUser} />
+      <main className="flex-1 overflow-auto pb-20">
+        {children}
+      </main>
+      {currentUser && <DemoSwitcher currentUserId={currentUser.id} />}
+    </div>
   )
 }

@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
 import { createNotification } from '@/lib/notifications'
 
 export async function GET() {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
-  const userId = session.user.id
 
   const connections = await prisma.connection.findMany({
     where: {
@@ -41,11 +40,11 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
   const { receiverId, message } = await req.json()
-  const initiatorId = session.user.id
+  const initiatorId = userId
 
   if (initiatorId === receiverId) {
     return NextResponse.json({ error: 'Cannot connect to yourself' }, { status: 400 })

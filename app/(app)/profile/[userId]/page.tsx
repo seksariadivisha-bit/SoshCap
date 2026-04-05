@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import { areConnected, getMutualConnections, getConnectionIds } from '@/lib/graph'
 import Link from 'next/link'
@@ -9,10 +9,8 @@ import { MapPin, Users, Edit } from 'lucide-react'
 
 export default async function ProfilePage({ params }: { params: Promise<{ userId: string }> }) {
   const { userId: profileId } = await params
-  const session = await auth()
-  if (!session?.user?.id) return null
-
-  const currentUserId = session.user.id
+  const userId = await getDemoUserId()
+  const currentUserId = userId
   const isOwnProfile = currentUserId === profileId
 
   const [user, isConn, mutuals, existingConn, connectionIds] = await Promise.all([

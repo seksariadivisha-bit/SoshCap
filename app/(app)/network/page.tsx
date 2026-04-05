@@ -1,15 +1,11 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { UserPlus, Users, Search } from 'lucide-react'
 import NetworkActions from '@/components/NetworkActions'
 
 export default async function NetworkPage() {
-  const session = await auth()
-  if (!session?.user?.id) return null
-
-  const userId = session.user.id
-
+  const userId = await getDemoUserId()
   const [connections, pending] = await Promise.all([
     prisma.connection.findMany({
       where: {

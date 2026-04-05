@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import { areConnected, getMutualConnections } from '@/lib/graph'
 import Link from 'next/link'
@@ -12,10 +12,8 @@ import { formatDistanceToNow } from '@/lib/dateUtils'
 
 export default async function OfferingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const session = await auth()
-  if (!session?.user?.id) return null
-
-  const currentUserId = session.user.id
+  const userId = await getDemoUserId()
+  const currentUserId = userId
 
   const offering = await prisma.offering.findUnique({
     where: { id },

@@ -2,20 +2,20 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import { ArrowLeft, Save } from 'lucide-react'
+import { useDemoUser } from '@/hooks/useDemoUser'
 
 export default function EditProfilePage() {
-  const { data: session } = useSession()
+  const { userId } = useDemoUser()
   const router = useRouter()
   const [form, setForm] = useState({ name: '', headline: '', bio: '', avatarUrl: '', location: '' })
   const [loading, setLoading] = useState(false)
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
-    if (!session?.user?.id) return
-    fetch(`/api/users/${session.user.id}`)
+    if (!userId) return
+    fetch(`/api/users/${userId}`)
       .then((r) => r.json())
       .then((d) => {
         const u = d.user
@@ -27,7 +27,7 @@ export default function EditProfilePage() {
           location: u.location || '',
         })
       })
-  }, [session])
+  }, [userId])
 
   function update(field: string, value: string) {
     setForm((f) => ({ ...f, [field]: value }))
@@ -36,7 +36,7 @@ export default function EditProfilePage() {
   async function save(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
-    await fetch(`/api/users/${session?.user?.id}`, {
+    await fetch(`/api/users/${userId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
@@ -50,7 +50,7 @@ export default function EditProfilePage() {
   return (
     <div className="max-w-xl mx-auto px-6 py-8">
       <div className="flex items-center gap-3 mb-8">
-        <Link href={`/profile/${session?.user?.id}`} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+        <Link href={`/profile/${userId}`} className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
           <ArrowLeft className="w-4 h-4 text-slate-600" />
         </Link>
         <h1 className="text-2xl font-bold text-slate-900">Edit Profile</h1>

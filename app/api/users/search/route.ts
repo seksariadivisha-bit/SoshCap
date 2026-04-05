@@ -1,18 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
 import { getMutualConnections, getConnectionIds } from '@/lib/graph'
 
 export async function GET(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
   const { searchParams } = new URL(req.url)
   const q = searchParams.get('q') || ''
 
   if (!q || q.length < 2) return NextResponse.json({ users: [] })
 
-  const userId = session.user.id
   const myConnectionIds = await getConnectionIds(userId)
 
   const users = await prisma.user.findMany({

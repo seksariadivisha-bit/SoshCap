@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { CategoryBadge } from '@/components/CategoryBadge'
@@ -6,11 +6,9 @@ import { Gift, Plus, Eye, EyeOff } from 'lucide-react'
 import ToggleOfferingButton from '@/components/ToggleOfferingButton'
 
 export default async function OfferingsPage() {
-  const session = await auth()
-  if (!session?.user?.id) return null
-
+  const userId = await getDemoUserId()
   const offerings = await prisma.offering.findMany({
-    where: { ownerId: session.user.id },
+    where: { ownerId: userId },
     include: { _count: { select: { requests: true } } },
     orderBy: { createdAt: 'desc' },
   })

@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth'
+import { getDemoUserId } from '@/lib/demo'
 import { prisma } from '@/lib/prisma'
 import { getConnectionIds, getMutualConnections } from '@/lib/graph'
 import Link from 'next/link'
@@ -14,10 +14,7 @@ interface SearchParams {
 
 export default async function DiscoverPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const sp = await searchParams
-  const session = await auth()
-  if (!session?.user?.id) return null
-
-  const userId = session.user.id
+  const userId = await getDemoUserId()
   const q = sp.q || ''
   const category = sp.category || ''
 

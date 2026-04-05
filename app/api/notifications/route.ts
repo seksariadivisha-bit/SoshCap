@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
   const { searchParams } = new URL(req.url)
   const unreadOnly = searchParams.get('unread') === 'true'
 
   const where = {
-    userId: session.user.id,
+    userId: userId,
     ...(unreadOnly ? { read: false } : {}),
   }
 
@@ -20,25 +20,25 @@ export async function GET(req: NextRequest) {
     take: 50,
   })
 
-  const count = await prisma.notification.count({ where: { userId: session.user.id, read: false } })
+  const count = await prisma.notification.count({ where: { userId: userId, read: false } })
 
   return NextResponse.json({ notifications, unreadCount: count })
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
   const { ids, all } = await req.json()
 
   if (all) {
     await prisma.notification.updateMany({
-      where: { userId: session.user.id },
+      where: { userId: userId },
       data: { read: true },
     })
   } else if (ids?.length) {
     await prisma.notification.updateMany({
-      where: { id: { in: ids }, userId: session.user.id },
+      where: { id: { in: ids }, userId: userId },
       data: { read: true },
     })
   }

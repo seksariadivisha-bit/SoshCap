@@ -1,14 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
 import { areConnected, getMutualConnections } from '@/lib/graph'
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
   const { id } = await params
-  const userId = session.user.id
 
   const user = await prisma.user.findUnique({
     where: { id },
@@ -34,11 +33,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const jar = await cookies()
+  const userId = jar.get('demo_user_id')?.value || 'cmnlvu16g0000al0cek6ting8'
 
   const { id } = await params
-  if (id !== session.user.id) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  if (id !== userId) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
   const { name, headline, bio, avatarUrl, location } = await req.json()
 
