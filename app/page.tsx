@@ -1,101 +1,86 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { Users, Zap, Shield } from 'lucide-react'
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-white">
+      {/* Nav */}
+      <nav className="border-b border-slate-100 px-6 py-4 flex items-center justify-between max-w-6xl mx-auto">
+        <span className="text-xl font-bold text-indigo-600 tracking-tight">Happenstance</span>
+        <div className="flex items-center gap-3">
+          <Link href="/login" className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2">
+            Sign in
+          </Link>
+          <Link href="/register" className="text-sm font-semibold bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+            Get started
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* Hero */}
+      <section className="max-w-4xl mx-auto px-6 pt-24 pb-20 text-center">
+        <div className="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+          <Zap className="w-3 h-3" /> Social capital, made explicit
+        </div>
+        <h1 className="text-5xl font-bold text-slate-900 leading-tight mb-6 text-balance">
+          Your network knows more<br />than you think
+        </h1>
+        <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-10 text-balance">
+          Happenstance turns invisible social capital into real opportunities — job referrals, investor intros, supplier contacts, and more. Through people you actually trust.
+        </p>
+        <div className="flex items-center justify-center gap-4">
+          <Link href="/register" className="bg-indigo-600 text-white font-semibold px-8 py-3 rounded-xl hover:bg-indigo-700 transition-colors text-base">
+            Join the network
+          </Link>
+          <Link href="/login" className="text-slate-600 font-medium px-6 py-3 hover:text-slate-900">
+            Sign in →
+          </Link>
+        </div>
+      </section>
+
+      {/* Value props */}
+      <section className="max-w-5xl mx-auto px-6 pb-24 grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          {
+            icon: <Users className="w-6 h-6 text-indigo-600" />,
+            title: 'Offer',
+            desc: 'List what you can genuinely provide — job referrals, introductions, expertise, supplier contacts. Make your capital visible to the right people.',
+          },
+          {
+            icon: <Zap className="w-6 h-6 text-amber-600" />,
+            title: 'Broker',
+            desc: "Surface what your connections can offer on their behalf. You become the bridge — and get credit for the connections you enable.",
+          },
+          {
+            icon: <Shield className="w-6 h-6 text-emerald-600" />,
+            title: 'Request',
+            desc: 'Ask directly or request a warm intro through a mutual. Every step is double opt-in, so no one feels put on the spot.',
+          },
+        ].map((item) => (
+          <div key={item.title} className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+            <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm border border-slate-100">
+              {item.icon}
+            </div>
+            <h3 className="font-semibold text-slate-900 text-lg mb-2">{item.title}</h3>
+            <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Why not LinkedIn */}
+      <section className="bg-slate-900 text-white py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-4">Not LinkedIn. Not BNI.</h2>
+          <p className="text-slate-300 text-lg leading-relaxed">
+            LinkedIn lets you add anyone — and your feed becomes noise. BNI forces product pitches in a room. Happenstance is intentional: every connection is trusted, every offering is real, and every request goes through a warm path. The network is small on purpose.
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-8 text-sm text-slate-400 border-t border-slate-100">
+        © 2026 Happenstance
       </footer>
     </div>
-  );
+  )
 }
